@@ -1,0 +1,1 @@
+package b04_multithreading_base.day02_synchronized;

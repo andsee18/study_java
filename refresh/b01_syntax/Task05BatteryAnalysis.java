@@ -31,22 +31,16 @@ package b01_syntax;
 public class Task05BatteryAnalysis {
     public static void main(String[] args) {
         int[] batteryLevels = {85, 17, 42, 12, 90};
-        int count = 0;
         int max = 0;
-        int min = 0;
+        int min = 100;
+        int count = 0;
         for (int i = 0; i < batteryLevels.length; i++) {
-            if (i == 0) {
+            if (batteryLevels[i] < min)
                 min = batteryLevels[i];
-            }
-            if (batteryLevels[i] > max) {
+            if (batteryLevels[i] > max)
                 max = batteryLevels[i];
-            }
-            if (batteryLevels[i] < min) {
-                min = batteryLevels[i];
-            }
-            if (batteryLevels[i] < 20) {
+            if (batteryLevels[i] < 20)
                 count++;
-            }
         }
         System.out.println("Максимум: " + max);
         System.out.println("Минимум: " + min);

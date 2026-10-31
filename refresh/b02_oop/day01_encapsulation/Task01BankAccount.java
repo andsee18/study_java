@@ -1,4 +1,4 @@
-package b02_oop;
+package b02_oop.day01_encapsulation;
 
 /**
  * Задача 1. Банковский счет с лимитами
@@ -46,13 +46,13 @@ package b02_oop;
  */
 public class Task01BankAccount {
     public static void main(String[] args) {
-        BankAccount account1 = new BankAccount("Ivan", 1000, 600);
-        account1.printStatement();
-        System.out.println(account1.deposit(250));
-        System.out.println(account1.withdraw(500));
-        System.out.println(account1.withdraw(700));
-        System.out.println(account1.deposit(-50));
-        account1.printStatement();
+        BankAccount bankAccount1 = new BankAccount("Ivan", 1000, 600);
+        bankAccount1.printStatement();
+        System.out.println(bankAccount1.amount(250));
+        System.out.println(bankAccount1.withdraw(500));
+        System.out.println(bankAccount1.withdraw(700));
+        System.out.println(bankAccount1.amount(-50));
+        bankAccount1.printStatement();
 
     }
 }
@@ -63,26 +63,27 @@ class BankAccount {
     private double dailyWithdrawLimit;
 
     public BankAccount(String ownerName, double balance, double dailyWithdrawLimit) {
-        if (ownerName == null || ownerName.trim().isEmpty()) {
-            throw new IllegalArgumentException("Имя не может быть пустым");
+        if (ownerName.trim().isEmpty() && ownerName == null) {
+            throw new IllegalArgumentException("Пустое имя запрещено!");
         }
         if (balance < 0) {
-            throw new IllegalArgumentException("Баланс не может быть отрицательным");
+            throw new IllegalArgumentException("Баланс не может быть < 0!");
         }
         if (dailyWithdrawLimit <= 0) {
-            throw new IllegalArgumentException("Лимит снятия должен быть больше нуля");
+            System.out.println("Лимит снятия должен быть > 0!");
+            throw new IllegalArgumentException("Лимит снятия должен быть > 0!");
         }
-        this.ownerName = ownerName;
-        this.dailyWithdrawLimit = dailyWithdrawLimit;
         this.balance = balance;
-    }
-
-    public double getBalance() {
-        return balance;
+        this.dailyWithdrawLimit = dailyWithdrawLimit;
+        this.ownerName = ownerName;
     }
 
     public String getOwnerName() {
         return ownerName;
+    }
+
+    public double getBalance() {
+        return balance;
     }
 
     public double getDailyWithdrawLimit() {
@@ -91,23 +92,22 @@ class BankAccount {
 
     public void setDailyWithdrawLimit(double dailyWithdrawLimit) {
         if (dailyWithdrawLimit <= 0) {
-            throw new IllegalArgumentException("Лимит снятия должен быть больше нуля");
+            throw new IllegalArgumentException("неверное значение");
         }
         this.dailyWithdrawLimit = dailyWithdrawLimit;
     }
 
-    public boolean deposit(double amount) {
+    public boolean amount(double amount) {
         if (amount <= 0) {
             return false;
         }
         balance += amount;
         return true;
-
     }
 
-    public boolean withdraw(double amount) {
-        if (amount > 0 && amount <= dailyWithdrawLimit && amount <= balance) {
-            balance -= amount;
+    public boolean withdraw(double withdraw) {
+        if (withdraw > 0 && withdraw <= getDailyWithdrawLimit() && withdraw <= balance) {
+            balance -= withdraw;
             return true;
         } else {
             return false;
@@ -115,6 +115,7 @@ class BankAccount {
     }
 
     public void printStatement() {
-        System.out.println("Имя владельца: " + getOwnerName() + "; Баланс: " + getBalance());
+        System.out.println("Имя владельца: " + getOwnerName());
+        System.out.println("Текущий баланс: " + getBalance());
     }
 }

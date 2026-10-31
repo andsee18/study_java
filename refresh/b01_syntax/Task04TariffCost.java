@@ -34,22 +34,19 @@ public class Task04TariffCost {
         Scanner scanner = new Scanner(System.in);
         String tariff = scanner.nextLine();
         int extraGb = scanner.nextInt();
-        int i = 0;
-        if (extraGb > 0) {
-            i = extraGb * 50;
-        }
         switch (tariff) {
             case "BASIC":
-                System.out.println(500 + i);
+                System.out.println("Итог: " + (500 + extraGb * 50) + " руб.");
                 break;
-            case "STANDARD":
-                System.out.println(800 + i);
+            case ("STANDARD"):
+                System.out.println("Итог: " + (800 + extraGb * 50) + " руб.");
                 break;
-            case "PREMIUM":
-                System.out.println(1200 + i);
+            case ("PREMIUM"):
+                System.out.println("Итог: " + (1200 + extraGb * 50) + " руб.");
                 break;
             default:
                 System.out.println("Неизвестный тариф");
         }
     }
 }
+

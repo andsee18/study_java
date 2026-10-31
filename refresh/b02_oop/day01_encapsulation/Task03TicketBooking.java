@@ -1,6 +1,4 @@
-package b02_oop;
-
-import jdk.swing.interop.SwingInterOpUtils;
+package b02_oop.day01_encapsulation;
 
 /**
  * Задача 3. Бронирование билетов на мероприятие
@@ -56,9 +54,9 @@ public class Task03TicketBooking {
     public static void main(String[] args) {
         Event event1 = new Event("Java Conference", 3);
         Booking booking1 = new Booking(event1, "Anna");
-        booking1.reserve(2);
-        booking1.reserve(2);
-        booking1.cancel(1);
+        System.out.println("Бронирование 2 мест: " + booking1.reserve(2));
+        System.out.println("Повторное бронирование 2 мест: " + booking1.reserve(2));
+        System.out.println("Отмена 1 места: " + booking1.cancel(1));
         booking1.printBooking();
         System.out.println("свободных мест = " + event1.getAvailableSeats());
     }
@@ -86,9 +84,9 @@ class Booking {
 
     public Booking(Event event, String customerName) {
         if (event == null) {
-            throw new IllegalArgumentException("Пустое мероприятие");
+            throw new IllegalArgumentException("Мероприятие не может быть null");
         }
-        if (customerName.trim().isEmpty()) {
+        if (customerName == null || customerName.trim().isEmpty()) {
             throw new IllegalArgumentException("Пустое имя");
         }
         this.event = event;
@@ -98,39 +96,26 @@ class Booking {
 
     public boolean reserve(int amount) {
         if (amount <= 0) {
-            System.out.println("Неверное значение");
             return false;
         }
-        while (amount > 0) {
-            if (event.reserveSeat()) {
-                amount--;
-                seats++;
-                if (amount > 0 && seats == event.getTotalSeats()) {
-                    System.out.println("Недостаточное кол-во свободных мест.");
-                    return false;
-                }
-            }
+        if (amount > event.getAvailableSeats()) {
+            return false;
         }
-        System.out.println("Места успешно забронированы!");
+        for (int i = 0; i < amount; i++) {
+            event.reserveSeat();
+            seats++;
+        }
         return true;
     }
 
     public boolean cancel(int amount) {
-        if (amount <= 0) {
-            System.out.println("Неверное значение");
+        if (amount <= 0 || amount > seats) {
             return false;
         }
-        while (amount > 0) {
-            if (event.cancelSeat()) {
-                amount--;
-                seats--;
-                if (amount > 0 && event.getAvailableSeats() == event.getTotalSeats()) {
-                    System.out.println("Неверное значение");
-                    return false;
-                }
-            }
+        for (int i = 0; i < amount; i++) {
+            event.cancelSeat();
+            seats--;
         }
-        System.out.println("Бронь успешно отменена!");
         return true;
     }
 
@@ -149,7 +134,7 @@ class Event {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Название не может быть пустым");
         }
-        if (totalSeats == 0) {
+        if (totalSeats <= 0) {
             throw new IllegalArgumentException("Кол-во мест должно быть > 0");
         }
         availableSeats = totalSeats;
@@ -183,4 +168,3 @@ class Event {
     }
 
 }
-

@@ -1,4 +1,4 @@
-package b02_oop;
+package b02_oop.day01_encapsulation;
 
 /**
  * Задача 2. Корзина интернет-магазина
@@ -112,7 +112,9 @@ class ShoppingCart {
             Product product = basket[i];
             if (basket[i] != null) {
                 System.out.print(product.getName() + " ");
-                System.out.print(product.getQuantity() * product.getPrice() + " ");
+                System.out.print(product.getQuantity() + " шт. ");
+                System.out.print(product.getPrice() + " руб. ");
+                System.out.println(product.getQuantity() * product.getPrice() + " руб.");
             }
         }
         System.out.println("Итоговая сумма = " + getTotalPrice());
