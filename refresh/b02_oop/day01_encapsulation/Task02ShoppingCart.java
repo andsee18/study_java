@@ -52,76 +52,8 @@ package b02_oop.day01_encapsulation;
  */
 public class Task02ShoppingCart {
     public static void main(String[] args) {
-        Product product1 = new Product("Keyboard", 3000, 1);
-        Product product2 = new Product("Mouse", 1500, 2);
-        Product product3 = new Product("USB cable", 500, 3);
-        ShoppingCart shoppingCart = new ShoppingCart();
-        System.out.println(shoppingCart.addProduct(product1));
-        System.out.println(shoppingCart.addProduct(product2));
-        System.out.println(shoppingCart.addProduct(product3));
-        System.out.println(shoppingCart.getTotalPrice());
-        shoppingCart.applyDiscount(10);
-        shoppingCart.printReceipt();
-        System.out.println(shoppingCart.addProduct(null));
-        shoppingCart.applyDiscount(150);
-
-
     }
 }
-
-class ShoppingCart {
-    private Product[] basket = new Product[5];
-    private double discount = 0;
-
-    public boolean addProduct(Product product) {
-        if (product == null)
-            return false;
-        for (int i = 0; i < basket.length; i++) {
-            if (basket[i] == null) {
-                basket[i] = product;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public double getTotalPrice() {
-        double sum = 0;
-        for (Product i : basket) {
-            if (i != null) {
-                sum += i.getPrice() * i.getQuantity();
-            }
-        }
-        if (discount != 0) {
-            return sum - (sum * discount);
-        }
-        return sum;
-    }
-
-
-    public void applyDiscount(double percent) {
-        if (percent < 0 || percent > 100) {
-            System.out.println("Неверное значение");
-            return;
-        }
-        discount = percent / 100;
-    }
-
-    public void printReceipt() {
-        for (int i = 0; i < basket.length; i++) {
-            Product product = basket[i];
-            if (basket[i] != null) {
-                System.out.print(product.getName() + " ");
-                System.out.print(product.getQuantity() + " шт. ");
-                System.out.print(product.getPrice() + " руб. ");
-                System.out.println(product.getQuantity() * product.getPrice() + " руб.");
-            }
-        }
-        System.out.println("Итоговая сумма = " + getTotalPrice());
-    }
-
-}
-
 
 class Product {
     private String name;
@@ -129,44 +61,17 @@ class Product {
     private int quantity;
 
     public Product(String name, double price, int quantity) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Имя не может быть Empty");
+        if (name.trim().isEmpty() & name == null) {
+            throw new IllegalArgumentException("Пустое имя");
         }
         if (price <= 0) {
-            throw new IllegalArgumentException("Цена должна быть > 0");
+            throw new IllegalArgumentException("Неверная цена");
         }
         if (quantity < 0) {
-            throw new IllegalArgumentException("Кол-во не может быть < 0");
+            throw new IllegalArgumentException("Неверное количество");
         }
         this.name = name;
         this.price = price;
         this.quantity = quantity;
     }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setPrice(double price) {
-        if (price <= 0) {
-            throw new IllegalArgumentException("цена неверна");
-        }
-        this.price = price;
-    }
-
-    public void setQuantity(int quantity) {
-        if (quantity < 0) {
-            throw new IllegalArgumentException("кол-во неверно");
-        }
-        this.quantity = quantity;
-    }
-
 }
