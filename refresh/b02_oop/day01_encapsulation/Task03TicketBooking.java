@@ -54,11 +54,10 @@ public class Task03TicketBooking {
     public static void main(String[] args) {
         Event event1 = new Event("Java Conference", 3);
         Booking booking1 = new Booking(event1, "Anna");
-        System.out.println("Бронирование 2 мест: " + booking1.reserve(2));
-        System.out.println("Повторное бронирование 2 мест: " + booking1.reserve(2));
-        System.out.println("Отмена 1 места: " + booking1.cancel(1));
-        booking1.printBooking();
-        System.out.println("свободных мест = " + event1.getAvailableSeats());
+        booking1.reserve(2);
+        booking1.reserve(2);
+        booking1.cancel(1);
+        System.out.println(event1.getAvailableSeats());
     }
 }
 
@@ -67,58 +66,70 @@ class Booking {
     private String customerName;
     private int seats;
 
+    public Booking(Event event, String customerName) {
+        if (event == null) {
+            throw new IllegalArgumentException("Неверное значение мероприятия!");
+        }
+        if (customerName == null || customerName.trim().isEmpty()) {
+            throw new IllegalArgumentException("Пустое имя запрещено!");
+        }
+        seats = 0;
+        this.event = event;
+        this.customerName = customerName;
+    }
+
     public void printBooking() {
         System.out.println("Название мероприятия: " + event.getTitle());
         System.out.println("Имя клиента: " + customerName);
         System.out.println("Число мест: " + seats);
-
     }
 
-    public String getCustomerName() {
-        return customerName;
+
+    public boolean cancel(int amount) {
+        if (amount <= 0) {
+            System.out.println("amount должен быть > 0!");
+            return false;
+        }
+        if (amount <= seats) {
+            for (int i = 0; amount != 0; i++) {
+                event.cancelSeat();
+                seats--;
+                amount--;
+            }
+        } else {
+            System.out.println("Неверное значение для отмены брони!");
+            return false;
+        }
+        System.out.println("Вы отменили бронь мест!");
+        return true;
     }
 
     public int getSeats() {
         return seats;
     }
 
-    public Booking(Event event, String customerName) {
-        if (event == null) {
-            throw new IllegalArgumentException("Мероприятие не может быть null");
-        }
-        if (customerName == null || customerName.trim().isEmpty()) {
-            throw new IllegalArgumentException("Пустое имя");
-        }
-        this.event = event;
-        this.customerName = customerName;
-        seats = 0;
+    public String getCustomerName() {
+        return customerName;
     }
 
     public boolean reserve(int amount) {
         if (amount <= 0) {
+            System.out.println("amount должен быть > 0!");
             return false;
         }
-        if (amount > event.getAvailableSeats()) {
+        if (event.getAvailableSeats() >= amount) {
+            for (int i = 0; amount != 0; i++) {
+                event.reserveSeat();
+                seats++;
+                amount--;
+            }
+        } else {
+            System.out.println("Частичное бронирование невозможно!");
             return false;
         }
-        for (int i = 0; i < amount; i++) {
-            event.reserveSeat();
-            seats++;
-        }
+        System.out.println("Вы забронировали местo/а!");
         return true;
     }
-
-    public boolean cancel(int amount) {
-        if (amount <= 0 || amount > seats) {
-            return false;
-        }
-        for (int i = 0; i < amount; i++) {
-            event.cancelSeat();
-            seats--;
-        }
-        return true;
-    }
-
 }
 
 class Event {
@@ -126,22 +137,17 @@ class Event {
     private int totalSeats;
     private int availableSeats;
 
-    public int getTotalSeats() {
-        return totalSeats;
-    }
-
     public Event(String title, int totalSeats) {
         if (title == null || title.trim().isEmpty()) {
-            throw new IllegalArgumentException("Название не может быть пустым");
+            throw new IllegalArgumentException("Имя не может быть пустым");
         }
         if (totalSeats <= 0) {
-            throw new IllegalArgumentException("Кол-во мест должно быть > 0");
+            throw new IllegalArgumentException("Кол-во мест должно быть больше нуля");
         }
         availableSeats = totalSeats;
-        this.title = title;
         this.totalSeats = totalSeats;
+        this.title = title;
     }
-
 
     public String getTitle() {
         return title;
@@ -151,19 +157,21 @@ class Event {
         return availableSeats;
     }
 
-    public boolean reserveSeat() {
-        if (availableSeats == 0) {
-            return false;
-        }
-        availableSeats--;
-        return true;
-    }
-
     public boolean cancelSeat() {
-        if (availableSeats == totalSeats) {
+        if (availableSeats >= totalSeats) {
+            System.out.println("Все места и так свободны!");
             return false;
         }
         availableSeats++;
+        return true;
+    }
+
+    public boolean reserveSeat() {
+        if (availableSeats == 0) {
+            System.out.println("Все месты заняты!");
+            return false;
+        }
+        availableSeats--;
         return true;
     }
 
